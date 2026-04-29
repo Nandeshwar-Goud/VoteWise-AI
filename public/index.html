@@ -973,10 +973,10 @@
         <span>VoteWise Assistant</span>
       </div>
       <div class="header-actions">
-        <button id="maximize-btn" class="icon-btn" aria-label="Maximize">
-          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        <button id="maximize-btn" class="icon-btn" aria-label="Toggle Maximize Chat View">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
         </button>
-        <button id="minimize-btn" class="icon-btn" aria-label="Minimize">&minus;</button>
+        <button id="minimize-btn" class="icon-btn" aria-label="Minimize Assistant">&minus;</button>
       </div>
     </div>
 
@@ -1031,8 +1031,9 @@
   </div>
 
   <!-- Minimized AI Icon -->
-  <button id="ai-fab" class="ai-fab hidden">
-    <span class="ai-icon">🤖</span>
+  <button id="ai-launcher" class="ai-launcher" aria-label="Open VoteWise AI Assistant">
+    <span class="pulse"></span>
+    <span class="icon">🤖</span>
   </button>
 
   <!-- Hidden Google Translate Element for Navbar Dropdown -->

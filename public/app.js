@@ -87,7 +87,7 @@ const ui = {
   statusLabel: document.getElementById('status-label'),
   stepsList: document.getElementById('steps-list'),
   widget: document.getElementById('ai-widget'),
-  fab: document.getElementById('ai-fab'),
+  fab: document.getElementById('ai-launcher'),
   minBtn: document.getElementById('minimize-btn'),
   chatForm: document.getElementById('chat-form'),
   chatInput: document.getElementById('chat-input'),
@@ -177,6 +177,11 @@ async function transitionToDashboard() {
 }
 
 function updateDashboardUI(readiness, steps) {
+  // Store in global state for AI Context
+  state.score = readiness.score;
+  state.status = readiness.status;
+  state.missingSteps = steps.map(s => s.title);
+
   // Score Animation
   let currentScore = 0;
   const targetScore = readiness.score;
@@ -262,6 +267,13 @@ function setupWidgetListeners() {
     const msg = ui.chatInput.value.trim();
     if (!msg) return;
 
+    // Build context for the AI
+    const context = {
+      score: state.score || 0,
+      status: state.status || 'Not Ready',
+      missing: state.missingSteps || []
+    };
+
     // Hide initial suggestions on first interaction
     const initialSuggestions = document.getElementById('initial-suggestions');
     if (initialSuggestions) initialSuggestions.style.display = 'none';
@@ -280,7 +292,7 @@ function setupWidgetListeners() {
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: msg })
+        body: JSON.stringify({ message: msg, context: context })
       });
 
       removeTypingIndicator();
