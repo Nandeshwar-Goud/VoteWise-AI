@@ -9,7 +9,8 @@ const state = {
   },
   onboardingStep: 0,
   score: 0,
-  status: 'Not Ready'
+  status: 'Not Ready',
+  chatHistory: []
 };
 
 const questions = [
@@ -292,7 +293,11 @@ function setupWidgetListeners() {
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: msg, context: context })
+        body: JSON.stringify({ 
+          message: msg, 
+          context: context,
+          history: state.chatHistory 
+        })
       });
 
       removeTypingIndicator();
@@ -323,6 +328,12 @@ function setupWidgetListeners() {
           }
         }
       }
+
+      // Add to history after full response
+      state.chatHistory.push({ role: 'user', content: msg });
+      state.chatHistory.push({ role: 'assistant', content: accumulatedText });
+      if (state.chatHistory.length > 8) state.chatHistory = state.chatHistory.slice(-8);
+
     } catch (err) {
       removeTypingIndicator();
       botMsgEl.innerText = "Sorry, I'm having trouble connecting to my server right now.";

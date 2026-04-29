@@ -8,7 +8,7 @@ dotenv.config({ path: path.join(__dirname, '..', 'api.env') });
  * AI Service for chat and translation.
  * Powered by NVIDIA NIM (Google Gemma).
  */
-async function getChatResponse(message, stream = false, context = null) {
+async function getChatResponse(message, stream = false, context = null, history = []) {
   // Security: Basic input sanitization to prevent injection
   const sanitizedMessage = message.replace(/[<>]/g, '').trim();
   
@@ -21,6 +21,13 @@ async function getChatResponse(message, stream = false, context = null) {
       systemContent += ` User Readiness: ${context.score}%. Missing: ${context.missing.join(", ")}. Status: ${context.status}.`;
     }
 
+    // Build conversation history for Agentic Memory
+    const conversation = [
+      { role: "system", content: systemContent },
+      ...history.slice(-4), // Include last 4 messages for context without bloating tokens
+      { role: "user", content: sanitizedMessage }
+    ];
+
     // PRIMARY: NVIDIA NIM (Llama 3.1 8B)
     const response = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
       method: "POST",
@@ -30,10 +37,7 @@ async function getChatResponse(message, stream = false, context = null) {
       },
       body: JSON.stringify({
         model: "meta/llama-3.1-8b-instruct",
-        messages: [
-          { role: "system", content: systemContent },
-          { role: "user", content: sanitizedMessage }
-        ],
+        messages: conversation,
         max_tokens: 512,
         temperature: 0.1,
         stream: stream

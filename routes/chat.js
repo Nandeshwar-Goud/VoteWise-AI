@@ -4,12 +4,12 @@ const { getChatResponse } = require('../services/aiService');
 
 router.post('/', async (req, res) => {
   try {
-    const { message, context } = req.body;
+    const { message, context, history } = req.body;
     if (!message || typeof message !== 'string') {
       return res.status(400).json({ error: 'Message is required and must be a string' });
     }
 
-    const response = await getChatResponse(message, true, context);
+    const response = await getChatResponse(message, true, context, history || []);
     
     // Set headers for streaming
     res.setHeader('Content-Type', 'text/event-stream');
