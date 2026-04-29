@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoteWise AI - Personal Voting Journey Coach</title>
+  <meta name="description" content="Your personal guide and coach to get you ready for voting.">
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <svg class="svg-defs">
+    <defs>
+      <linearGradient id="score-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#fdba74" />
+        <stop offset="100%" stop-color="#f97316" />
+    </defs>
+  </svg>
+  <nav class="navbar glass">
+    <div class="nav-top">
+      <div class="nav-brand">
+        <span class="nav-logo">🗳️</span>
+        <span class="nav-title">VoteWise AI</span>
+      </div>
+      <div class="language-selector">
+        <select id="language-select" class="lang-dropdown">
+          <option value="en" selected>English</option>
+          <option value="hi">हिंदी (Hindi)</option>
+          <option value="te">తెలుగు (Telugu)</option>
+          <option value="ta">தமிழ் (Tamil)</option>
+          <option value="bn">বাংলা (Bengali)</option>
+          <option value="mr">मराठी (Marathi)</option>
+        </select>
+      </div>
+    </div>
+    <div class="nav-links-scrollable">
+      <a href="#" class="nav-item active" onclick="switchView('home'); return false;">🏠 Home</a>
+      <a href="#" class="nav-item" onclick="switchView('howToVote'); return false;">🗳️ How to Vote</a>
+      <a href="#" class="nav-item" onclick="switchView('onboarding'); return false;">💯 Readiness Score</a>
+      <a href="#" class="nav-item" onclick="switchView('registration'); return false;">📋 Registration</a>
+      <a href="#" class="nav-item" onclick="switchView('quiz'); return false;">🎯 Quiz</a>
+      <a href="#" class="nav-item" onclick="switchView('map'); return false;">📍 ECI Map</a>
+      <a href="#" class="nav-item" onclick="switchView('dates'); return false;">📅 Dates</a>
+      <a href="#" class="nav-item" onclick="switchView('parliament'); return false;">🏛️ Parliament</a>
+      <a href="#" class="nav-item" onclick="switchView('states'); return false;">🗺️ States & UTs</a>
+      <a href="#" class="nav-item" onclick="switchView('president'); return false;">🇮🇳 President</a>
+      <a href="#" class="nav-item" onclick="switchView('translate'); return false;">🌐 Translate</a>
+      <a href="#" class="nav-item" onclick="switchView('updates'); return false;">📢 Updates</a>
+    </div>
+  </nav>
+
+  <div class="app-container">
+
+    <!-- Home Section -->
+    <main id="home-view" class="view active">
+      <div class="home-hero">
+        <div class="hero-content">
+          <span class="badge hero-badge">India's Democracy Guide</span>
+          <h2 class="hero-title">Your Vote,<br><span class="highlight-text">Your Voice</span></h2>
+          <p class="hero-desc">Understand Indian elections — from Lok Sabha to Panchayat — with AI-powered guidance.
+            Know your rights, register to vote, and participate in democracy.</p>
+          <button class="btn btn-primary hero-btn" onclick="switchView('onboarding')">Check Your Readiness
+            Score</button>
+        </div>
+        <div class="hero-image">
+          <img src="images/constitution.png" alt="Constitution of India" class="floating-img">
+        </div>
+      </div>
+
+      <!-- Stats Section -->
+      <div class="stats-grid">
+        <div class="stat-card glass">
+          <div class="stat-icon">👥</div>
+          <h3 class="stat-value">96.8 Cr</h3>
+          <p class="stat-label">Eligible Voters</p>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-icon">🏛️</div>
+          <h3 class="stat-value">543</h3>
+          <p class="stat-label">Lok Sabha Seats</p>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-icon">🗳️</div>
+          <h3 class="stat-value">10.5 L</h3>
+          <p class="stat-label">Polling Stations</p>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-icon">🎌</div>
+          <h3 class="stat-value">63</h3>
+          <p class="stat-label">Recognised Parties</p>
+        </div>
+      </div>
+
+      <!-- Types of Elections -->
+      <div class="elections-section">
+        <h3 class="section-title">Types of Elections in India</h3>
+        <div class="elections-grid">
+          <div class="election-card glass">
+            <h4 class="election-title">Lok Sabha</h4>
+            <p class="election-desc">Election to the Lower House of Parliament. 543 constituencies across India.</p>
+            <div class="election-meta">
+              <span class="meta-item"><span class="meta-icon">⏱️</span> Every 5 years</span>
+              <span class="meta-item"><span class="meta-icon">📅</span> Next: 2029</span>
+            </div>
+          </div>
+          <div class="election-card glass">
+            <h4 class="election-title">Rajya Sabha</h4>
+            <p class="election-desc">Upper House elections. Members elected by state legislative assemblies for 6-year
+              terms.</p>
+            <div class="election-meta">
+              <span class="meta-item"><span class="meta-icon">⏱️</span> Biennial (1/3rd)</span>
+              <span class="meta-item"><span class="meta-icon">📅</span> Next: 2026</span>
+            </div>
+          </div>
+          <div class="election-card glass">
+            <h4 class="election-title">Vidhan Sabha</h4>
+            <p class="election-desc">Elections to state assemblies. Each of the 28 states and 3 UTs holds separate
+              elections.</p>
+            <div class="election-meta">
+              <span class="meta-item"><span class="meta-icon">⏱️</span> Every 5 years</span>
+              <span class="meta-item"><span class="meta-icon">📅</span> Next: 2025-2027</span>
+            </div>
+          </div>
+          <div class="election-card glass">
+            <h4 class="election-title">Local Body</h4>
+            <p class="election-desc">Elections for gram panchayats, municipal corporations, and local governing bodies.
+            </p>
+            <div class="election-meta">
+              <span class="meta-item"><span class="meta-icon">⏱️</span> Every 5 years</span>
+              <span class="meta-item"><span class="meta-icon">📅</span> Next: 2028-2029</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- How to Vote Section -->
+    <main id="how-to-vote-view" class="view hidden">
+      <div class="how-to-vote-header" style="text-align: center; margin-bottom: 3rem;">
+        <h2 style="font-size: 2.5rem; color: var(--text-main);">How to Vote in India</h2>
+        <p style="color: var(--text-muted); font-size: 1.1rem;">A step-by-step guide to exercising your democratic
+          right.</p>
+      </div>
+
+      <div class="timeline-container">
+        <!-- Step 1 -->
+        <div class="timeline-step">
+          <div class="timeline-content glass">
+            <h3 class="timeline-title">Step 1: Check Voter Registration</h3>
+            <p>Ensure your name is on the electoral roll. The village officer or Booth Level Officer (BLO) maintains the
+              voter list in your local area.</p>
+          </div>
+          <div class="timeline-image">
+            <img src="images/step1_registration_1777106540218.png" alt="Check Voter Registration" loading="lazy">
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="timeline-step reverse">
+          <div class="timeline-content glass">
+            <h3 class="timeline-title">Step 2: Get Your EPIC Card</h3>
+            <p>Obtain your Electors Photo Identity Card (EPIC). It's your official proof of identity as a voter.</p>
+          </div>
+          <div class="timeline-image">
+            <img src="images/step2_epic_card_1777106554327.png" alt="Get Your EPIC Card" loading="lazy">
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="timeline-step">
+          <div class="timeline-content glass">
+            <h3 class="timeline-title">Step 3: Check Election Schedule</h3>
+            <p>Stay updated on the election dates and phases for your constituency as announced by the Election
+              Commission of India.</p>
+          </div>
+          <div class="timeline-image">
+            <img src="images/step3_schedule_1777106572600.png" alt="Check Election Schedule" loading="lazy">
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="timeline-step reverse">
+          <div class="timeline-content glass">
+            <h3 class="timeline-title">Step 4: Find Polling Booth</h3>
+            <p>Locate your designated polling booth ahead of time to ensure a smooth voting experience on election day.
+            </p>
+          </div>
+          <div class="timeline-image">
+            <img src="images/step4_booth_1777106600194.png" alt="Find Polling Booth" loading="lazy">
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="timeline-step">
+          <div class="timeline-content glass">
+            <h3 class="timeline-title">Step 5: Voting Day</h3>
+            <p>Join your fellow citizens in the queue outside the polling booth. Bring your EPIC card or a valid ID
+              proof.</p>
+          </div>
+          <div class="timeline-image">
+            <img src="images/step5_voting_day_1777106614808.png" alt="Voting Day Queue" loading="lazy">
+          </div>
+        </div>
+
+        <!-- Step 6 -->
+        <div class="timeline-step reverse">
+          <div class="timeline-content glass">
+            <h3 class="timeline-title">Step 6: Using EVM & VVPAT</h3>
+            <p>Press the button next to your chosen candidate on the Electronic Voting Machine (EVM) and verify your
+              vote via the VVPAT slip.</p>
+          </div>
+          <div class="timeline-image">
+            <img src="images/step6_evm_1777106631062.png" alt="Using EVM and VVPAT" loading="lazy">
+          </div>
+        </div>
+
+        <!-- Step 7 -->
+        <div class="timeline-step">
+          <div class="timeline-content glass">
+            <h3 class="timeline-title">Step 7: Collect Indelible Ink Mark</h3>
+            <p>After casting your vote, the polling officer will mark your index finger with indelible ink. Wear it with
+              pride!</p>
+          </div>
+          <div class="timeline-image">
+            <img src="images/step7_ink_1777106646767.png" alt="Indelible Ink Mark" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <!-- Separate Section for Demo Voting -->
+      <div class="simulator-section" style="margin-top: 6rem; padding: 3rem 2rem;">
+        <div style="text-align: center; margin-bottom: 3.5rem;">
+          <h3 style="font-size: 2.2rem; color: var(--text-main); margin-bottom: 0.75rem;">Hands-on Demo: Casting Your Vote</h3>
+          <p style="color: var(--text-muted); font-size: 1.05rem; max-width: 600px; margin: 0 auto;">Practice using the EVM and VVPAT machine. Select a candidate on the left and verify your choice on the right.</p>
+        </div>
+
+        <div style="display: flex; gap: 4rem; justify-content: center; align-items: center; flex-wrap: wrap;">
+          
+          <!-- EVM Unit -->
+          <div class="glass evm-unit" style="width: 100%; max-width: 410px; padding: 2rem;">
+            <div id="evm-display" style="background: #020617; padding: 1.1rem; border-radius: 0.6rem; margin-bottom: 2rem; text-align: center; border: 2px solid #334155; transition: all 0.3s ease;">
+              <span id="evm-status-text" style="color: #22c55e; font-family: monospace; font-weight: bold; letter-spacing: 2.5px; font-size: 1rem; text-shadow: 0 0 10px rgba(34,197,94,0.3);">READY TO VOTE</span>
+            </div>
+            
+            <div id="evm-candidates" style="display: flex; flex-direction: column; gap: 1rem;">
+              <!-- Candidate 1 -->
+              <div class="evm-row">
+                <div class="candidate-info">
+                  <span class="candidate-num">1</span>
+                  <div class="candidate-symbol" style="background: #fff; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 1.6rem;">☀️</div>
+                  <span class="candidate-name" style="font-size: 1rem;">National Progress Party</span>
+                </div>
+                <div class="evm-controls">
+                  <div class="vote-lamp"></div>
+                  <button class="evm-btn" onclick="castVote('National Progress Party', 0)"></button>
+                </div>
+              </div>
+              <!-- Candidate 2 -->
+              <div class="evm-row">
+                <div class="candidate-info">
+                  <span class="candidate-num">2</span>
+                  <div class="candidate-symbol" style="background: #fff; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 1.6rem;">🤝</div>
+                  <span class="candidate-name" style="font-size: 1rem;">Unity Alliance</span>
+                </div>
+                <div class="evm-controls">
+                  <div class="vote-lamp"></div>
+                  <button class="evm-btn" onclick="castVote('Unity Alliance', 1)"></button>
+                </div>
+              </div>
+              <!-- Candidate 3 -->
+              <div class="evm-row">
+                <div class="candidate-info">
+                  <span class="candidate-num">3</span>
+                  <div class="candidate-symbol" style="background: #fff; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 1.6rem;">🌿</div>
+                  <span class="candidate-name" style="font-size: 1rem;">Green Earth Council</span>
+                </div>
+                <div class="evm-controls">
+                  <div class="vote-lamp"></div>
+                  <button class="evm-btn" onclick="castVote('Green Earth Council', 2)"></button>
+                </div>
+              </div>
+              <!-- NOTA -->
+              <div class="evm-row">
+                <div class="candidate-info">
+                  <span class="candidate-num">4</span>
+                  <div class="candidate-symbol" style="background: #fff; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 1.6rem;">❌</div>
+                  <span class="candidate-name" style="font-size: 1rem;">NOTA</span>
+                </div>
+                <div class="evm-controls">
+                  <div class="vote-lamp"></div>
+                  <button class="evm-btn" onclick="castVote('NOTA', 3)"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- VVPAT Unit -->
+          <div class="glass vvpat-unit" style="width: 100%; max-width: 310px; padding: 2rem;">
+            <div style="color: var(--text-muted); font-size: 0.8rem; margin-bottom: 1.25rem; text-transform: uppercase; font-weight: bold; letter-spacing: 1px;">VVPAT UNIT</div>
+            <div class="vvpat-window" style="height: 280px; background: #000; border-radius: 0.75rem; position: relative; overflow: hidden; border: 10px solid #0f172a; box-shadow: inset 0 0 30px rgba(0,0,0,1);">
+              <div id="vvpat-slip" class="vvpat-slip" style="width: 160px; padding: 18px;">
+                <div style="font-weight: bold; border-bottom: 2px dashed #000; padding-bottom: 8px; margin-bottom: 12px; font-size: 0.8rem; color: #000;">ELECTION COMMISSION</div>
+                <div style="font-size: 0.65rem; color: #333; margin-bottom: 12px;">Official VVPAT Audit Slip</div>
+                <div id="slip-candidate-name" style="font-size: 1.1rem; font-weight: 800; color: #000; margin-bottom: 8px; line-height: 1.2;">-</div>
+                <div id="slip-candidate-num" style="font-size: 2.2rem; color: #000; font-weight: 900; margin-bottom: 8px;">-</div>
+                <div style="font-size: 0.6rem; color: #555;">VOTED ON: <br> <span id="vvpat-timestamp">-</span></div>
+              </div>
+              <div style="position: absolute; top: 0; left: 0; right: 0; height: 100%; background: linear-gradient(160deg, rgba(255,255,255,0.1) 0%, transparent 40%); pointer-events: none;"></div>
+            </div>
+            <p id="vvpat-status" style="margin-top: 1.5rem; font-size: 0.95rem; color: #22c55e; font-weight: bold; letter-spacing: 1px;">SYSTEM READY</p>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+    <!-- Registration Section -->
+    <main id="registration-view" class="view hidden">
+      <div class="registration-header" style="text-align: center; margin-bottom: 3rem;">
+        <h2 style="font-size: 2.5rem; color: var(--text-main);">Voter Registration Guide</h2>
+        <p style="color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto;">Everything you need to
+          know to get on the electoral roll and secure your Voter ID (EPIC).</p>
+      </div>
+
+      <div class="registration-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: stretch;">
+        
+        <!-- Eligibility Criteria -->
+        <div class="reg-card glass" style="margin: 0; padding: 2.5rem; display: flex; flex-direction: column;">
+          <div class="reg-icon">✅</div>
+          <h3 style="font-size: 1.8rem; margin-bottom: 1.5rem;">Eligibility Criteria</h3>
+          <ul class="reg-list" style="flex: 1;">
+            <li>Must be an Indian citizen.</li>
+            <li>Must be 18 years of age on the qualifying date (usually Jan 1st).</li>
+            <li>Must be an ordinary resident of the polling area.</li>
+            <li>Must not be disqualified due to unsoundness of mind, crime, or corrupt practices.</li>
+          </ul>
+          <div style="margin-top: 2rem; padding: 1.25rem; background: rgba(34, 197, 94, 0.1); border-radius: 1rem; border: 1px solid rgba(34, 197, 94, 0.2);">
+            <p style="color: #22c55e; font-weight: 600; margin: 0; font-size: 0.9rem;">Status: Check your name in the electoral roll to verify eligibility.</p>
+          </div>
+        </div>
+
+        <!-- Required Documents Checklist -->
+        <div class="reg-card glass doc-checklist-card" style="margin: 0; padding: 2.5rem; display: flex; flex-direction: column;">
+          <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem;">
+            <div class="reg-icon" style="margin: 0; font-size: 2rem;">📄</div>
+            <h3 style="margin: 0; font-size: 1.6rem;">Document Checklist</h3>
+          </div>
+          
+          <div style="display: flex; flex-direction: column; gap: 1.25rem; text-align: left; flex: 1;">
+            <!-- Age Proof -->
+            <div class="checklist-group">
+              <h4 style="color: var(--primary); margin-bottom: 0.75rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px;">1. Proof of Age</h4>
+              <ul class="checklist-items" style="list-style: none; padding: 0;">
+                <li class="check-item"><input type="checkbox" id="doc-age-1"> <label for="doc-age-1">Birth Cert / 10th Marksheet</label></li>
+                <li class="check-item"><input type="checkbox" id="doc-age-5"> <label for="doc-age-5">Aadhaar / PAN / Passport</label></li>
+              </ul>
+            </div>
+
+            <!-- Address Proof -->
+            <div class="checklist-group">
+              <h4 style="color: var(--primary); margin-bottom: 0.75rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px;">2. Proof of Residence</h4>
+              <ul class="checklist-items" style="list-style: none; padding: 0;">
+                <li class="check-item"><input type="checkbox" id="doc-add-1"> <label for="doc-add-1">Bank Passbook / Utility Bill</label></li>
+                <li class="check-item"><input type="checkbox" id="doc-add-2"> <label for="doc-add-2">Ration Card / Rent Agreement</label></li>
+              </ul>
+            </div>
+
+            <!-- Others -->
+            <div class="checklist-group">
+              <h4 style="color: var(--primary); margin-bottom: 0.75rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px;">3. Photographs</h4>
+              <ul class="checklist-items" style="list-style: none; padding: 0;">
+                <li class="check-item"><input type="checkbox" id="doc-oth-1"> <label for="doc-oth-1">Recent Photo (Passport size)</label></li>
+              </ul>
+            </div>
+          </div>
+
+          <div id="checklist-progress" style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); text-align: center;">
+            <div id="checklist-status-msg" style="font-weight: 700; color: var(--text-main); font-size: 0.95rem;">Select documents above</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="reg-card glass how-to-apply" style="margin-top: 2rem;">
+        <div class="reg-icon" style="text-align: center;">💻</div>
+        <h3 style="text-align: center;">How to Apply (Form 6)</h3>
+        <div class="apply-methods">
+          <div class="method">
+            <h4>Online (Recommended)</h4>
+            <p>You can fill and submit Form 6 online via the official National Voters' Service Portal (NVSP) or the
+              Voter Helpline App. It's fast, secure, and easily trackable.</p>
+          </div>
+          <div class="method">
+            <h4>Offline</h4>
+            <p>Download Form 6, fill it out, attach copies of your documents, and submit it to your local Booth Level
+              Officer (BLO) or Electoral Registration Officer (ERO).</p>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 2.5rem;">
+          <a href="https://voters.eci.gov.in/" target="_blank" rel="noopener noreferrer" class="btn btn-primary"
+            style="text-decoration: none; display: inline-block;">
+            Apply on Official ECI Portal ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="reg-card glass official-links" style="margin-top: 2rem; padding: 2rem;">
+        <h3 style="text-align: center; margin-bottom: 1.5rem;">Official Election Links</h3>
+        <ul class="reg-list"
+          style="max-width: 600px; margin: 0 auto; gap: 1rem; list-style-type: none; padding-left: 0;">
+          <li
+            style="background: rgba(255,255,255,0.03); padding: 1rem; border-radius: 0.5rem; border: 1px solid var(--glass-border);">
+            <div style="display: flex; align-items: flex-start; gap: 0.8rem;">
+              <span style="font-size: 1.5rem;">🔍</span>
+              <div>
+                <strong style="display: block; font-size: 1.1rem; margin-bottom: 0.2rem;">Search Electoral Roll</strong>
+                <a href="https://electoralsearch.eci.gov.in" target="_blank" rel="noopener noreferrer"
+                  style="color: var(--primary); text-decoration: none; font-weight: 500;">electoralsearch.eci.gov.in
+                  ↗</a>
+              </div>
+            </div>
+          </li>
+          <li
+            style="background: rgba(255,255,255,0.03); padding: 1rem; border-radius: 0.5rem; border: 1px solid var(--glass-border);">
+            <div style="display: flex; align-items: flex-start; gap: 0.8rem;">
+              <span style="font-size: 1.5rem;">📄</span>
+              <div>
+                <strong style="display: block; font-size: 1.1rem; margin-bottom: 0.2rem;">Candidate Affidavits</strong>
+                <a href="https://affidavit.eci.gov.in" target="_blank" rel="noopener noreferrer"
+                  style="color: var(--primary); text-decoration: none; font-weight: 500;">affidavit.eci.gov.in ↗</a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </main>
+
+    <!-- Quiz Section -->
+    <main id="quiz-view" class="view hidden">
+      <div class="quiz-header" style="text-align: center; margin-bottom: 3rem;">
+        <h2 style="font-size: 2.5rem; color: var(--text-main);">Democracy Quiz</h2>
+        <p style="color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto;">Test your knowledge about Indian elections and democratic processes.</p>
+      </div>
+
+      <div class="quiz-container glass" style="max-width: 800px; margin: 0 auto; padding: 2rem;">
+        
+        <!-- Quiz Intro/Progress -->
+        <div id="quiz-progress-section" style="margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+          <span id="quiz-question-number" style="color: var(--primary); font-weight: 600;">Question 1 of 5</span>
+          <span id="quiz-score-display" class="hidden" style="color: var(--text-muted);">Score: 0</span>
+        </div>
+
+        <!-- Question Area -->
+        <div id="quiz-question-area">
+          <h3 id="quiz-question-text" style="font-size: 1.5rem; margin-bottom: 1.5rem; line-height: 1.4;">Loading question...</h3>
+          
+          <div id="quiz-options-container" style="display: flex; flex-direction: column; gap: 1rem;">
+            <!-- Options will be injected here via JS -->
+          </div>
+        </div>
+
+        <!-- Results Area (Hidden by default) -->
+        <div id="quiz-results-area" class="hidden" style="padding: 2rem 0;">
+          <div style="text-align: center;">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">🏆</div>
+            <h3 style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;">Quiz Completed!</h3>
+            <p style="font-size: 1.25rem; margin-bottom: 2rem;">You scored <span id="quiz-final-score" style="font-weight: bold; color: var(--secondary);">0</span> out of <span id="quiz-total-questions">5</span>.</p>
+            <p id="quiz-feedback-msg" style="color: var(--text-muted); margin-bottom: 2.5rem; font-style: italic;"></p>
+          </div>
+
+          <!-- Detailed Answers -->
+          <div id="quiz-detailed-answers" style="margin-bottom: 2.5rem; display: flex; flex-direction: column; gap: 1.5rem; text-align: left;">
+            <!-- Detailed answers injected here -->
+          </div>
+          
+          <div style="text-align: center;">
+            <button id="quiz-restart-btn" class="btn btn-primary" onclick="startQuiz()">Retake Quiz</button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- ECI Map Section -->
+    <main id="map-view" class="view hidden">
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <h2 style="font-size: 2.5rem; color: var(--text-main);">ECI Hub Network</h2>
+        <p style="color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto;">Explore the Election Commission's nationwide presence and state-level statistics.</p>
+      </div>
+
+      <div class="map-layout" style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem; max-width: 1200px; margin: 0 auto; align-items: stretch;">
+        <!-- Left: Interactive Google Map -->
+        <div class="glass" style="padding: 1rem; border-radius: 1rem; overflow: hidden; display: flex; flex-direction: column;">
+          <iframe 
+            id="gmap-iframe"
+            src="https://maps.google.com/maps?q=Election%20Commission%20of%20India,%20New%20Delhi&t=&z=4&ie=UTF8&iwloc=&output=embed" 
+            style="border:0; border-radius: 0.5rem; flex-grow: 1; width: 100%; min-height: 400px;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+        <!-- Right: Interactive State Explorer -->
+        <div class="glass state-info-card" style="padding: 2rem; display: flex; flex-direction: column; gap: 1.5rem;">
+          <h3 style="font-size: 1.5rem; color: var(--primary); margin: 0;">State Explorer</h3>
+          
+          <div>
+            <label for="state-selector" style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Select a State / UT</label>
+            <select id="state-selector" class="glass" style="width: 100%; padding: 0.8rem 1rem; font-size: 1rem; color: var(--text-main); background: rgba(0,0,0,0.5); border: 1px solid var(--glass-border); border-radius: 0.5rem; cursor: pointer; outline: none; appearance: auto;">
+              <option value="" disabled selected>Choose a state...</option>
+              <!-- Populated via JS -->
+            </select>
+          </div>
+
+          <div id="state-details" class="hidden" style="margin-top: 1rem; display: flex; flex-direction: column; gap: 1.25rem;">
+            <div>
+              <div style="font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">Lok Sabha Seats</div>
+              <div id="state-seats" style="font-size: 2.5rem; font-weight: 700; color: var(--text-main);">0</div>
+            </div>
+            
+            <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 0.5rem; border: 1px solid var(--glass-border);">
+              <div style="font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.25rem;">Fact</div>
+              <div id="state-fact" style="font-size: 0.95rem; line-height: 1.5; color: var(--text-main);">...</div>
+            </div>
+            
+            <a id="state-ceo-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="text-align: center; margin-top: 0.5rem;">
+              Visit State CEO Website ↗
+            </a>
+          </div>
+          
+          <!-- Placeholder when no state is selected -->
+          <div id="state-placeholder" style="text-align: center; padding: 3rem 1rem; color: var(--text-muted);">
+            <div style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;">👆</div>
+            Select a state from the dropdown above to view its election data.
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ECI Contact & Helplines -->
+      <div style="max-width: 1200px; margin: 2rem auto 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+        
+        <div class="glass" style="padding: 2rem; border-radius: 1rem; display: flex; flex-direction: column; gap: 1rem;">
+          <h3 style="font-size: 1.5rem; color: var(--primary); margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+            <span>🏛️</span> Election Commission of India
+          </h3>
+          <p style="color: var(--text-muted); margin: 0; line-height: 1.5;">
+            Nirvachan Sadan, Ashoka Road,<br>New Delhi — 110001
+          </p>
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem;">
+            <div style="color: var(--text-main);"><span style="margin-right: 0.5rem;">📞</span> <strong>Voter Helpline:</strong> 1950</div>
+            <div style="color: var(--text-main);"><span style="margin-right: 0.5rem;">🌐</span> <strong>Website:</strong> <a href="https://eci.gov.in" target="_blank" rel="noopener noreferrer" style="color: var(--primary); text-decoration: none;">eci.gov.in</a></div>
+            <div style="color: var(--text-main);"><span style="margin-right: 0.5rem;">📧</span> <strong>Email:</strong> complaints@eci.gov.in</div>
+          </div>
+        </div>
+
+        <div class="glass" style="padding: 2rem; border-radius: 1rem; display: flex; flex-direction: column; gap: 1rem;">
+          <h3 style="font-size: 1.5rem; color: var(--primary); margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+            <span>☎️</span> Helplines & Apps
+          </h3>
+          <ul style="list-style-type: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.8rem; color: var(--text-main);">
+            <li><strong>Voter Helpline:</strong> 1950</li>
+            <li><strong>cVIGIL App:</strong> Report MCC violations</li>
+            <li><strong>NVSP:</strong> <a href="https://nvsp.in" target="_blank" rel="noopener noreferrer" style="color: var(--primary); text-decoration: none;">nvsp.in</a></li>
+            <li><strong>Voter Helpline App:</strong> iOS & Android</li>
+          </ul>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Dates & Deadlines Section -->
+    <main id="dates-view" class="view hidden">
+      <div style="text-align: center; margin-bottom: 3rem;">
+        <h2 style="font-size: 2.5rem; color: var(--text-main);">Election Calendar</h2>
+        <p style="color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto;">Stay informed about upcoming assembly elections and important deadlines across India.</p>
+      </div>
+
+      <!-- Countdown Timer (Targeting General Elections 2029) -->
+      <div class="glass" style="max-width: 800px; margin: 0 auto 3rem auto; padding: 3rem; text-align: center; border-radius: 1.5rem; border: 1px solid var(--primary); box-shadow: 0 0 30px rgba(249, 115, 22, 0.1);">
+        <h3 style="font-size: 1.5rem; color: var(--primary); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 2px;">Next General Election</h3>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">Estimated countdown to Lok Sabha 2029</p>
+        
+        <div id="countdown-display" style="display: flex; justify-content: center; gap: 1.5rem; font-family: monospace;">
+          <div class="countdown-unit">
+            <div id="cd-days" class="countdown-value">000</div>
+            <div class="countdown-label">Days</div>
+          </div>
+          <div class="countdown-unit">
+            <div id="cd-hours" class="countdown-value">00</div>
+            <div class="countdown-label">Hours</div>
+          </div>
+          <div class="countdown-unit">
+            <div id="cd-minutes" class="countdown-value">00</div>
+            <div class="countdown-label">Minutes</div>
+          </div>
+          <div class="countdown-unit">
+            <div id="cd-seconds" class="countdown-value">00</div>
+            <div class="countdown-label">Seconds</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upcoming Elections Grid -->
+      <h3 style="font-size: 1.8rem; color: var(--text-main); margin-bottom: 1.5rem; max-width: 1200px; margin-left: auto; margin-right: auto;">Upcoming State Elections</h3>
+      
+      <div class="calendar-grid">
+        <!-- 2024 -->
+        <div class="date-card glass">
+          <div class="date-year">2024</div>
+          <h4 style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--text-main);">Late 2024</h4>
+          <ul style="list-style-type: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.8rem; color: var(--text-muted);">
+            <li><span style="display: inline-block; width: 1.5rem;">📍</span> Haryana</li>
+            <li><span style="display: inline-block; width: 1.5rem;">📍</span> Maharashtra</li>
+            <li><span style="display: inline-block; width: 1.5rem;">📍</span> Jharkhand</li>
+          </ul>
+        </div>
+        
+        <!-- 2025 -->
+        <div class="date-card glass">
+          <div class="date-year">2025</div>
+          <h4 style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--text-main);">Key Battles</h4>
+          <ul style="list-style-type: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.8rem; color: var(--text-muted);">
+            <li><span style="display: inline-block; width: 1.5rem;">📍</span> Delhi</li>
+            <li><span style="display: inline-block; width: 1.5rem;">📍</span> Bihar</li>
+          </ul>
+        </div>
+
+        <!-- 2026 -->
+        <div class="date-card glass">
+          <div class="date-year">2026</div>
+          <h4 style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--text-main);">Major States</h4>
+          <ul style="list-style-type: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.8rem; color: var(--text-muted);">
+            <li><span style="display: inline-block; width: 1.5rem;">📍</span> West Bengal</li>
+            <li><span style="display: inline-block; width: 1.5rem;">📍</span> Tamil Nadu</li>
+            <li><span style="display: inline-block; width: 1.5rem;">📍</span> Kerala</li>
+            <li><span style="display: inline-block; width: 1.5rem;">📍</span> Assam</li>
+          </ul>
+        </div>
+        
+        <!-- 2027 -->
+        <div class="date-card glass">
+          <div class="date-year">2027</div>
+          <h4 style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--text-main);">North & West</h4>
+          <ul style="list-style-type: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.8rem; color: var(--text-muted);">
+            <li><span style="display: inline-block; width: 1.5rem;">📍</span> Uttar Pradesh</li>
+            <li><span style="display: inline-block; width: 1.5rem;">📍</span> Gujarat</li>
+            <li><span style="display: inline-block; width: 1.5rem;">📍</span> Punjab</li>
+          </ul>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Parliament Section -->
+    <main id="parliament-view" class="view hidden">
+      <div style="text-align: center; margin-bottom: 3rem;">
+        <h2 style="font-size: 2.5rem; color: var(--text-main);">The Parliament of India</h2>
+        <p style="color: var(--text-muted); font-size: 1.1rem; max-width: 700px; margin: 0 auto;">The highest legislative body of the Republic of India, consisting of the President and two Houses: the Rajya Sabha and the Lok Sabha.</p>
+      </div>
+
+      <!-- President Card -->
+      <div class="glass" style="max-width: 600px; margin: 0 auto 3rem auto; padding: 2rem; text-align: center; border-radius: 1.5rem; border: 1px solid var(--glass-border); position: relative; overflow: hidden;">
+        <div style="font-size: 3rem; margin-bottom: 1rem;">🇮🇳</div>
+        <h3 style="font-size: 1.8rem; color: var(--text-main); margin-bottom: 0.5rem;">The President of India</h3>
+        <p style="color: var(--text-muted); line-height: 1.6;">The Head of State and an integral part of Parliament, though not a member of either House. The President summons, prorogues Parliament, and gives assent to bills to make them law.</p>
+      </div>
+
+      <!-- Bicameral Comparison -->
+      <div class="parliament-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto;">
+        
+        <!-- Lok Sabha (Green) -->
+        <div class="house-card lok-sabha" style="background: linear-gradient(145deg, rgba(34,197,94,0.1), rgba(0,0,0,0.4)); border: 1px solid rgba(34,197,94,0.3); border-radius: 1.5rem; padding: 2.5rem; position: relative;">
+          <div style="position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: #22c55e;"></div>
+          <h3 style="font-size: 2rem; color: #4ade80; margin-bottom: 0.5rem;">Lok Sabha</h3>
+          <h4 style="font-size: 1rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2rem;">House of the People (Lower House)</h4>
+          
+          <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 1.5rem;">
+            <li>
+              <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Maximum Strength</div>
+              <div style="font-size: 1.5rem; font-weight: 600; color: var(--text-main);">550 Members</div>
+            </li>
+            <li>
+              <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Election Method</div>
+              <div style="font-size: 1.2rem; font-weight: 500; color: var(--text-main);">Direct Election by Citizens</div>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.25rem;">First-past-the-post system from territorial constituencies.</p>
+            </li>
+            <li>
+              <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Term Length</div>
+              <div style="font-size: 1.2rem; font-weight: 500; color: var(--text-main);">5 Years</div>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.25rem;">Subject to dissolution by the President.</p>
+            </li>
+            <li>
+              <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Minimum Age</div>
+              <div style="font-size: 1.2rem; font-weight: 500; color: var(--text-main);">25 Years</div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Rajya Sabha (Red) -->
+        <div class="house-card rajya-sabha" style="background: linear-gradient(145deg, rgba(239,68,68,0.1), rgba(0,0,0,0.4)); border: 1px solid rgba(239,68,68,0.3); border-radius: 1.5rem; padding: 2.5rem; position: relative;">
+          <div style="position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: #ef4444;"></div>
+          <h3 style="font-size: 2rem; color: #f87171; margin-bottom: 0.5rem;">Rajya Sabha</h3>
+          <h4 style="font-size: 1rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2rem;">Council of States (Upper House)</h4>
+          
+          <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 1.5rem;">
+            <li>
+              <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Maximum Strength</div>
+              <div style="font-size: 1.5rem; font-weight: 600; color: var(--text-main);">250 Members</div>
+            </li>
+            <li>
+              <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Election Method</div>
+              <div style="font-size: 1.2rem; font-weight: 500; color: var(--text-main);">Indirect Election</div>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.25rem;">Elected by MLAs using single transferable vote + 12 nominated by President.</p>
+            </li>
+            <li>
+              <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Term Length</div>
+              <div style="font-size: 1.2rem; font-weight: 500; color: var(--text-main);">6 Years (Permanent Body)</div>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.25rem;">One-third of members retire every second year.</p>
+            </li>
+            <li>
+              <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Minimum Age</div>
+              <div style="font-size: 1.2rem; font-weight: 500; color: var(--text-main);">30 Years</div>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- States & UTs Section -->
+    <main id="states-view" class="view hidden">
+      <div style="text-align: center; margin-bottom: 3rem;">
+        <h2 style="font-size: 2.5rem; color: var(--text-main);">States & Union Territories</h2>
+        <p style="color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto;">Explore the legislative structure and assembly details of every state and UT in India.</p>
+      </div>
+
+      <div style="max-width: 800px; margin: 0 auto 3rem auto;">
+        <div class="glass" style="padding: 0.5rem; border-radius: 1rem; display: flex; align-items: center; gap: 1rem;">
+          <span style="margin-left: 1rem; font-size: 1.2rem;">🔍</span>
+          <input type="text" id="state-search" placeholder="Search states or UTs..." style="flex: 1; background: transparent; border: none; padding: 1rem; color: var(--text-main); font-size: 1.1rem; outline: none;">
+        </div>
+      </div>
+
+      <h3 style="font-size: 1.8rem; color: var(--text-main); margin-bottom: 1.5rem; max-width: 1200px; margin: 0 auto 1.5rem auto;">Indian States</h3>
+      <div id="states-grid" class="calendar-grid" style="margin-bottom: 4rem;">
+        <!-- Populated via JS -->
+      </div>
+
+      <h3 style="font-size: 1.8rem; color: var(--text-main); margin-bottom: 1.5rem; max-width: 1200px; margin: 0 auto 1.5rem auto;">Union Territories</h3>
+      <div id="uts-grid" class="calendar-grid">
+        <!-- Populated via JS -->
+      </div>
+    </main>
+
+    <!-- President Section -->
+    <main id="president-view" class="view hidden">
+      <div style="text-align: center; margin-bottom: 3rem;">
+        <h2 style="font-size: 2.5rem; color: var(--text-main);">Election of the President</h2>
+        <p style="color: var(--text-muted); font-size: 1.1rem; max-width: 700px; margin: 0 auto;">Understanding the indirect election process of the Head of the State.</p>
+      </div>
+
+      <div style="max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 2rem;">
+        <div class="glass" style="padding: 3rem; border-radius: 2rem; position: relative; overflow: hidden;">
+          <div style="position: absolute; top: 0; right: 0; padding: 2rem; opacity: 0.1; font-size: 8rem;">🇮🇳</div>
+          <h3 style="font-size: 1.8rem; color: var(--primary); margin-bottom: 1.5rem;">How is the President Elected?</h3>
+          <p style="color: var(--text-main); line-height: 1.8; font-size: 1.1rem; margin-bottom: 2rem;">
+            The President is elected not directly by the people, but by an **Electoral College**. This college consists of the elected members of both Houses of Parliament (MPs) and the elected members of the Legislative Assemblies (MLAs) of all States and UTs.
+          </p>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+            <div style="background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 1.5rem; border: 1px solid var(--glass-border);">
+              <h4 style="color: var(--primary); margin-bottom: 1rem;">Who Votes?</h4>
+              <ul style="list-style: none; padding: 0; color: var(--text-muted); display: flex; flex-direction: column; gap: 0.8rem;">
+                <li>✅ Elected Lok Sabha MPs</li>
+                <li>✅ Elected Rajya Sabha MPs</li>
+                <li>✅ Elected MLAs of all States</li>
+                <li>✅ Elected MLAs of Delhi & Puducherry</li>
+              </ul>
+            </div>
+            <div style="background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 1.5rem; border: 1px solid var(--glass-border);">
+              <h4 style="color: var(--primary); margin-bottom: 1rem;">The Method</h4>
+              <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
+                The election is held in accordance with the system of **Proportional Representation** by means of the **Single Transferable Vote**. The voting is by secret ballot.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass" style="padding: 2.5rem; border-radius: 1.5rem;">
+          <h3 style="font-size: 1.5rem; color: var(--text-main); margin-bottom: 1.5rem;">The Value of a Vote</h3>
+          <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 1.5rem;">
+            Every vote has a 'value' calculated based on the population of the state. This ensures that the principle of uniformity among the states and parity between the Union and the States is maintained.
+          </p>
+          <div style="display: flex; gap: 1rem; align-items: center; background: rgba(249,115,22,0.1); padding: 1.5rem; border-radius: 1rem; border-left: 4px solid var(--primary);">
+            <span style="font-size: 1.5rem;">💡</span>
+            <span style="color: var(--text-main);">The term of office is 5 years. A President is eligible for re-election.</span>
+          </div>
+        </div>
+
+        <!-- Current Constitutional Leadership -->
+        <div style="margin-top: 2rem;">
+          <h3 style="font-size: 1.8rem; color: var(--text-main); margin-bottom: 2rem; text-align: center;">Current Constitutional Leadership</h3>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2.5rem;">
+            
+            <!-- President -->
+            <div class="glass" style="padding: 2.5rem; border-radius: 2rem; text-align: center; border-bottom: 5px solid var(--primary);">
+              <div style="width: 120px; height: 120px; background: rgba(255,255,255,0.05); border-radius: 50%; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; font-size: 3rem; border: 2px solid var(--primary);">🇮🇳</div>
+              <h4 style="font-size: 1.4rem; color: var(--text-main); margin-bottom: 0.5rem;">Smt. Droupadi Murmu</h4>
+              <p style="color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem; margin-bottom: 1rem;">15th President of India</p>
+              <div style="background: rgba(255,255,255,0.03); padding: 1rem; border-radius: 1rem; font-size: 0.9rem; color: var(--text-muted);">
+                Assumed Office: 25 July 2022 <br>
+                First tribal person to hold the office.
+              </div>
+            </div>
+
+            <!-- Vice President -->
+            <div class="glass" style="padding: 2.5rem; border-radius: 2rem; text-align: center; border-bottom: 5px solid var(--secondary);">
+              <div style="width: 120px; height: 120px; background: rgba(255,255,255,0.05); border-radius: 50%; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; font-size: 3rem; border: 2px solid var(--secondary);">🏛️</div>
+              <h4 style="font-size: 1.4rem; color: var(--text-main); margin-bottom: 0.5rem;">Shri Jagdeep Dhankhar</h4>
+              <p style="color: var(--secondary); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem; margin-bottom: 1rem;">14th Vice President of India</p>
+              <div style="background: rgba(255,255,255,0.03); padding: 1rem; border-radius: 1rem; font-size: 0.9rem; color: var(--text-muted);">
+                Assumed Office: 11 August 2022 <br>
+                Ex-officio Chairman of the Rajya Sabha.
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Translate Section (Text Translator) -->
+    <main id="translate-view" class="view hidden">
+      <div style="text-align: center; margin-bottom: 3rem;">
+        <h2 style="font-size: 2.5rem; color: var(--text-main);">Voice & Text Translator</h2>
+        <p style="color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto;">Enter any text related to civic awareness and get it translated instantly into your preferred language.</p>
+      </div>
+
+      <div class="glass" style="max-width: 800px; margin: 0 auto; padding: 3rem; border-radius: 2rem;">
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+          
+          <div>
+            <label style="display: block; color: var(--text-muted); margin-bottom: 0.5rem; font-size: 0.9rem;">ENTER TEXT</label>
+            <textarea id="translate-input" placeholder="Type something like 'How do I register to vote?'..." style="width: 100%; min-height: 120px; background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border); border-radius: 1rem; padding: 1rem; color: var(--text-main); font-size: 1.1rem; outline: none; resize: vertical; font-family: inherit;"></textarea>
+          </div>
+
+          <div style="display: flex; gap: 1rem; align-items: center;">
+            <div style="flex: 1;">
+              <label style="display: block; color: var(--text-muted); margin-bottom: 0.5rem; font-size: 0.9rem;">TARGET LANGUAGE</label>
+              <select id="translator-target-lang" style="width: 100%; background: #0f172a; border: 1px solid var(--glass-border); border-radius: 0.75rem; padding: 0.75rem; color: var(--text-main); outline: none;">
+                <option value="Hindi">Hindi</option>
+                <option value="Telugu">Telugu</option>
+                <option value="Tamil">Tamil</option>
+                <option value="Bengali">Bengali</option>
+                <option value="Marathi">Marathi</option>
+                <option value="Kannada">Kannada</option>
+                <option value="Malayalam">Malayalam</option>
+                <option value="Gujarati">Gujarati</option>
+                <option value="Punjabi">Punjabi</option>
+              </select>
+            </div>
+            <button id="translate-btn" class="btn btn-primary" style="height: 48px; margin-top: 1.4rem; padding: 0 2rem; border-radius: 0.75rem;">Translate ⚡</button>
+          </div>
+
+          <div id="translator-output-container" class="hidden" style="margin-top: 1rem;">
+            <label style="display: block; color: var(--text-muted); margin-bottom: 0.5rem; font-size: 0.9rem;">TRANSLATION</label>
+            <div id="translate-output" style="width: 100%; min-height: 100px; background: rgba(249,115,22,0.1); border: 1px solid var(--primary); border-radius: 1rem; padding: 1.5rem; color: var(--text-main); font-size: 1.3rem; line-height: 1.6; font-weight: 500;">
+              <!-- Output goes here -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+    <!-- Updates Section -->
+    <main id="updates-view" class="view hidden">
+      <div style="text-align: center; margin-bottom: 3rem;">
+        <h2 style="font-size: 2.5rem; color: var(--text-main);">Latest Updates & News</h2>
+        <p style="color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto;">Stay updated with the latest notifications and announcements from the Election Commission.</p>
+      </div>
+
+      <div style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 2rem;">
+        <div class="glass" style="padding: 2rem; border-radius: 1.5rem; border-left: 4px solid var(--primary);">
+          <div style="color: var(--primary); font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem;">JUST NOW</div>
+          <h4 style="font-size: 1.25rem; margin-bottom: 0.75rem;">New Security Features for Voter ID Cards Announced</h4>
+          <p style="color: var(--text-muted); line-height: 1.6;">The ECI is rolling out updated PVC voter ID cards with enhanced hologram and micro-text features to prevent duplication.</p>
+        </div>
+
+        <div class="glass" style="padding: 2rem; border-radius: 1.5rem;">
+          <div style="color: var(--text-muted); font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem;">2 HOURS AGO</div>
+          <h4 style="font-size: 1.25rem; margin-bottom: 0.75rem;">Special Enrollment Drive for First-Time Voters</h4>
+          <p style="color: var(--text-muted); line-height: 1.6;">A nationwide campaign has been launched to encourage youth who turned 18 recently to register via the Voter Helpline App.</p>
+        </div>
+
+        <div class="glass" style="padding: 2rem; border-radius: 1.5rem;">
+          <div style="color: var(--text-muted); font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem;">YESTERDAY</div>
+          <h4 style="font-size: 1.25rem; margin-bottom: 0.75rem;">Phase 1 Polling Centers Verified in 5 States</h4>
+          <p style="color: var(--text-muted); line-height: 1.6;">Local observers have completed the physical verification of infrastructure at all designated polling booths for the upcoming phase.</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Onboarding Section -->
+    <main id="onboarding-view" class="view hidden">
+      <div class="onboarding-card glass">
+        <div class="progress-bar-container">
+          <div id="onboarding-progress" class="progress-fill"></div>
+        </div>
+        <div class="question-container">
+          <h2 id="question-text">Are you 18 years or older?</h2>
+          <p id="question-desc">You must be at least 18 years old to be eligible to vote.</p>
+        </div>
+        <div class="options-container" id="options-container">
+          <button class="btn btn-primary" onclick="answerQuestion(true)">Yes, I am</button>
+          <button class="btn btn-secondary" onclick="answerQuestion(false)">No, I'm not</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Dashboard Section -->
+    <main id="dashboard-view" class="view hidden">
+      <div class="dashboard-grid">
+        <div class="score-card glass">
+          <h2>Readiness Score</h2>
+          <div class="score-circle-container">
+            <svg viewBox="0 0 100 100" class="score-svg">
+              <circle class="bg" cx="50" cy="50" r="45"></circle>
+              <circle class="progress" cx="50" cy="50" r="45" id="score-circle"></circle>
+            </svg>
+            <div class="score-text">
+              <span id="score-value">0</span>%
+            </div>
+          </div>
+          <div class="status-label" id="status-label">Not Ready</div>
+        </div>
+
+        <div class="steps-card glass">
+          <h2>Your Next Steps</h2>
+          <p>Complete these to get fully ready for election day.</p>
+          <div id="steps-list" class="steps-list">
+            <!-- Steps will be injected here via JS -->
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-outline reset-btn" onclick="resetJourney()">Start Over</button>
+    </main>
+
+  </div>
+
+  <footer class="app-footer glass">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <span class="nav-logo">🗳️</span>
+        <span class="nav-title">VoteWise AI</span>
+      </div>
+      <p class="footer-tagline">Your Personal Voting Journey Coach</p>
+      <p class="footer-copyright">&copy; 2026 VoteWise AI. Built for India's Democracy.</p>
+    </div>
+  </footer>
+
+  <!-- AI Assistant Widget -->
+  <div id="ai-widget" class="ai-widget expanded glass">
+    <div class="widget-header">
+      <div class="widget-title">
+        <span class="ai-icon">🤖</span>
+        <span>VoteWise Assistant</span>
+      </div>
+      <div class="header-actions">
+        <button id="maximize-btn" class="icon-btn" aria-label="Maximize">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        </button>
+        <button id="minimize-btn" class="icon-btn" aria-label="Minimize">&minus;</button>
+      </div>
+    </div>
+
+    <div id="chat-messages" class="chat-messages">
+      <div class="message ai-msg">
+        Hi! I'm your VoteWise AI. I'm an expert on Indian elections and the Constitution. How can I assist you today?
+      </div>
+      
+      <!-- Vertical Initial Suggestions -->
+      <div id="initial-suggestions" style="display: flex; flex-direction: column; gap: 0.75rem; padding: 0.5rem 1rem 1.5rem 1rem; animation: fadeIn 0.5s ease-out 0.3s forwards; opacity: 0;">
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.25rem; text-transform: uppercase; letter-spacing: 1px;">Suggested Topics:</p>
+        <button class="suggestion-btn" onclick="quickChat('How do I register as a new voter?')">📝 How to register as a voter?</button>
+        <button class="suggestion-btn" onclick="quickChat('What is VVPAT and how does it work?')">🗳️ Explain EVM & VVPAT</button>
+        <button class="suggestion-btn" onclick="quickChat('Who is the current President and Vice President?')">🇮🇳 Current Constitutional Heads</button>
+        <button class="suggestion-btn" onclick="quickChat('How can I check my name in the Voter List?')">🔍 Search Electoral Roll</button>
+        <button class="suggestion-btn" onclick="quickChat('What are the different types of elections in India?')">🏛️ Types of Elections</button>
+        
+        <style>
+          .suggestion-btn {
+            text-align: left;
+            padding: 0.85rem 1.25rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+            font-family: inherit;
+          }
+          .suggestion-btn:hover {
+            background: rgba(249, 115, 22, 0.1);
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateX(5px);
+          }
+        </style>
+      </div>
+    </div>
+
+    <form id="chat-form" class="chat-input-area">
+      <input type="text" id="chat-input" placeholder="Ask a question..." autocomplete="off" required>
+      <button type="submit" class="btn-send" aria-label="Send">
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"
+          stroke-linecap="round" stroke-linejoin="round" class="css-i6dzq1">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </form>
+  </div>
+
+  <!-- Minimized AI Icon -->
+  <button id="ai-fab" class="ai-fab hidden">
+    <span class="ai-icon">🤖</span>
+  </button>
+
+  <!-- Hidden Google Translate Element for Navbar Dropdown -->
+  <div id="google_translate_element" style="visibility: hidden; position: absolute; height: 0; width: 0; overflow: hidden;"></div>
+
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'hi,bn,te,mr,ta,gu,kn,ml,pa,or,ur',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, 'google_translate_element');
+    }
+  </script>
+  <script src="app.js"></script>
+  <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+
+</html>

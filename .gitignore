@@ -1,0 +1,15 @@
+# API Keys & Secrets
+api.env
+.env
+
+# Dependencies
+node_modules/
+
+# Logs & Temp Files
+*.log
+models.json
+.tempmediaStorage/
+
+# System Files
+.DS_Store
+Thumbs.db
