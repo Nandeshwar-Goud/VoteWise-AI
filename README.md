@@ -3,19 +3,7 @@
 
 **VoteWise AI** is a cutting-edge civic-tech platform designed to simplify the Indian electoral process. By leveraging high-performance AI models and a modern design system, it transforms complex voter information into an interactive, multilingual, and frictionless experience.
 
----
 
-## 🏆 Hackathon Evaluation Scorecard
-
-| Criteria | Implementation Highlights |
-| :--- | :--- |
-| **Innovation** | First-of-its-kind "Stealth Translation" and "Instant Streaming" for civic data. |
-| **User Experience** | Glassmorphic UI, high-speed micro-interactions, and a Guided Suggestion Menu. |
-| **Technical Depth** | Hybrid AI architecture (NVIDIA/Gemini), Server-Sent Events (SSE), and Web Streams. |
-| **Scalability** | Stateless Node.js backend ready for containerization (Docker/Cloud Run). |
-| **Social Impact** | Direct democratization of electoral information for 900M+ voters. |
-
----
 
 ## 🏗️ Architecture
 VoteWise AI uses a **Decoupled Bridge Architecture** to ensure speed and reliability.
